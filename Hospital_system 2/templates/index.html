@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">    
+</head>
+
+
+<body>
+    <!-- Sidebar -->
+<div class="sidebar">
+    <h2>🏥 HMS</h2>
+    <a href="{{ url_for('index') }}">📋 Patients</a>
+    <a href="{{ url_for('add') }}">➕ Add Patient</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="topbar">
+        <h1>Hospital Dashboard</h1>
+    </div>
+
+    <div class="card-container">
+        <div class="card">
+            <h3>Total Patients</h3>
+            <p>{{ patients|length }}</p>
+        </div>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Disease</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+
+            {% for p in patients %}
+            <tr>
+                <td>{{ p.PatientID }}</td>
+                <td>{{ p.Name }}</td>
+                <td>{{ p.Age }}</td>
+                <td>{{ p.Gender }}</td>
+                <td>{{ p.Disease }}</td>
+                <td>{{ p.Email }}</td>
+                <td>
+                    <a href="{{ url_for('delete', id=p.PatientID) }}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

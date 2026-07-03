@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Add Patient</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        </head>
+<body>
+
+<div class="center-form">
+
+    <h2>Add Patient</h2>
+
+    <form method="POST" action="{{ url_for('save') }}">
+
+        <input type="text" name="name" placeholder="Patient Name" required>
+        <input type="number" name="age" placeholder="Age" required>
+
+        <select name="gender">
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <input type="text" name="disease" placeholder="Disease">
+        <input type="email" name="email" placeholder="Email">
+
+        <button type="submit">Save Patient</button>
+    </form>
+
+    <a href="{{ url_for('index') }}">Back</a>
+
+</div>
+
+</body>
+</html>
